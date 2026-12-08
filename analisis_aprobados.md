@@ -1,3 +1,5 @@
+> **Nota: documento de la versión 1, superado.** Este análisis se hizo con la etiqueta antigua (solo préstamos terminados: 1.277.459 filas, 20,21 % de impago) y la partición temporal 2012-2014 → 2015 a 36 meses. La versión final usa la etiqueta de impago a 24 meses (1.215.056 filas, 12,77 %), descrita en el informe y en el notebook. Se conserva porque la clasificación y justificación de las 151 columnas y las reglas de limpieza siguen siendo válidas. Las cifras de filas, tasas y particiones de este documento no son las finales.
+
 # Análisis del dataset de préstamos aprobados de Lending Club (2007 a 2018Q4)
 
 Trabajo final de Big Data (Spark). Objetivo: preparar los préstamos concedidos para entrenar clasificadores SparkML (LogisticRegression, DecisionTree, RandomForest, GBT) que predigan, **en el momento de la solicitud**, si un préstamo acabará impagado.

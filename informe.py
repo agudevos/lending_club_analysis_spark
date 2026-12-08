@@ -43,7 +43,7 @@ AUTOR = "Agustín Devós Bono"
 ASIGNATURA = "Integración, Gestión y Procesamiento de Datos a Gran Escala"
 MASTER = "Máster en Ingeniería del Software e Inteligencia Artificial"
 FECHA = date.today().strftime("%d/%m/%Y")
-URL_REPO = None  # sustituir por la URL del repositorio, p. ej. "https://github.com/usuario/lending-club-spark"
+URL_REPO = "https://github.com/agudevos/lending_club_analysis_spark"
 
 AZUL, NARANJA, VERDE, AMARILLO, VIOLETA, GRIS = "#257de0", "#f47230", "#00b894", "#f2a600", "#6a4ce2", "#9c9c9c"
 COLOR_MODELO = {"LogisticRegression": AZUL, "DecisionTree": VERDE, "RandomForest": AMARILLO, "GBT": VIOLETA}
@@ -1363,7 +1363,7 @@ def construir():
 
     H += [*subseccion("5.4 Prueba de fuga"),
           P(f"Ninguna de las {n_features} variables supera el umbral: la más fuerte es <i>{top_fuga['variable']}</i> con "
-            f"un AUC de {d(top_fuga['auc_simetrico'], 3)}, seguida de {lista_es(f'<i>{v}</i>' for v in seg_fuga)}. "
+            f"un AUC de {d(top_fuga['auc_simetrico_test'], 3)} en test, seguida de {lista_es(f'<i>{v}</i>' for v in seg_fuga)}. "
             "En cambio, las columnas eliminadas por fuga alcanzan un AUC mucho mayor "
             f"({ref('f_fuga')}, derecha), lo que confirma que la prueba funciona. La prueba tiene una "
             "limitación: no detecta todas las fugas. Columnas como <i>debt_settlement_flag</i> (acuerdo de pago de la "
@@ -1646,15 +1646,15 @@ def construir():
             "candidatos, planteamiento de las fases, análisis del dataset y propuesta de las reglas de limpieza, "
             "validación de la etiqueta a 24 meses, revisión y mejora del código de los scripts, generación del notebook en base a los scripts, revisión de los "
             "resultados y creación del borrador del informe. Todas las cifras proceden de la ejecución real del código en el "
-            "portátil, y cada decisión ha sido revisada por el alumno y contrastado con los datos (perfil, recuentos, comprobaciones con "
+            "portátil, y cada decisión ha sido revisada por el alumno y contrastada con los datos (perfil, recuentos, comprobaciones con "
             "<i>assert</i> y la prueba de fuga)."),
           P("Como técnicas de uso de la IAGen se han usado principalmente dos, context engineering y agent harness. Estas ayudan a que el asistente "
-            "tenga el contexto adecuado en todo momento y restringe el acceso y las acciones disponibles. En lugar de utilizar prompts definidos en sesiones sueltas, " 
-            "se ha utilizado una unica sesión en la que se mantenía y cuidaba el contexto que el agente recibía sobre el estado del proyecto. " 
-            "Es por eso que no se posible proporcionar un lisado de prompts. Con el objetivo de aportar claridad de como se ha utilizado la IAGen y los resultados obtenidos, " \
-            "se ha realizado un informe en base a la sesión utilizada en la que la propia IA analiza cuál ha sido su papel, que ha fallos ha identificado por si misma o " 
-            "que fallos identificó el alumno y que errores ha prevenido. Este informe se encuentra en el archivo informe_ia.md dentro del repositorio"),
-          P("Como conclusiones personales del uso de la se establecen las siguientes:"),
+            "tenga el contexto adecuado en todo momento y restringen el acceso y las acciones disponibles. En lugar de utilizar prompts definidos en sesiones sueltas, " 
+            "se ha utilizado una única sesión en la que se mantenía y cuidaba el contexto que el agente recibía sobre el estado del proyecto. " 
+            "Es por eso que no es posible proporcionar un listado de prompts. Con el objetivo de aportar claridad de cómo se ha utilizado la IAGen y los resultados obtenidos, " \
+            "se ha realizado un informe en base a la sesión utilizada en la que la propia IA analiza cuál ha sido su papel, qué fallos ha identificado por sí misma o " 
+            "qué fallos identificó el alumno y qué errores ha prevenido. Este informe se encuentra en el archivo informe_ia.md dentro del repositorio."),
+          P("Como conclusiones personales del uso de la IA se establecen las siguientes:"),
           *vinetas(["<b>Uso con conocimiento.</b> Si se usa la IAGen con conocimiento de las técnicas disponibles, es capaz de multiplicar la productividad y permite desarrollar "
                     "proyectos que antes costaban semanas o meses en varios días. Las habilidades para su uso determinan su rendimiento y resultado final.",
                     "<b>Verificar con los datos antes de escribir reglas.</b> Las suposiciones de la IA sobre formatos (int_rate, emp_length) y "
@@ -1671,8 +1671,8 @@ def construir():
                     "<b>Cuidar los ficheros compartidos.</b> La pérdida de una corrección por una edición simultánea llevó a hacer copias de seguridad y comprobaciones de md5.",
                     "<b>Los textos también necesitan verificación.</b> Una parte importante de los errores fueron frases, no cálculos: conclusiones sin respaldo, cifras copiadas"
                     " a mano y explicaciones no comprobadas. Conviene que las cifras del texto salgan de los ficheros de resultados.",
-                    "<b>El alumno como responsable de las decisiones.</b> La IA tiene un alto grado de capacidad y conocimiento, pero el criterio y la capacidad de decsión "
-                    "sigue recayendo en el alumno. Entre otras muchas decisiones, en este proyecto se eligió el dataset, rechazó una partición demasiado pequeña, "
+                    "<b>El alumno como responsable de las decisiones.</b> La IA tiene un alto grado de capacidad y conocimiento, pero el criterio y la capacidad de decisión "
+                    "siguen recayendo en el alumno. Entre otras muchas decisiones, en este proyecto se eligió el dataset, rechazó una partición demasiado pequeña, "
                     "exigió revisores y pidió corregir la censura. La IA sirve como asistente de generación de código pero es deber del alumno identificar los fallos, "
                     "opciones de mejoras y debilidades del proyecto."])]
           
