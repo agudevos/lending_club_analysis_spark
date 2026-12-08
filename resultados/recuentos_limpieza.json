@@ -1,0 +1,74 @@
+[
+  {
+    "paso": "filas leídas",
+    "filas": 2260701,
+    "descartadas": 0,
+    "motivo": "CSV original sin cabecera"
+  },
+  {
+    "paso": "sin filas basura",
+    "filas": 2260668,
+    "descartadas": 33,
+    "motivo": "id no numérico ('Total amount funded...')"
+  },
+  {
+    "paso": "tipos convertidos y etiqueta",
+    "filas": 2260668,
+    "descartadas": 0,
+    "motivo": "sin descartes (conversión y etiqueta a 24 meses)"
+  },
+  {
+    "paso": "con bloque de buró",
+    "filas": 2190392,
+    "descartadas": 70276,
+    "motivo": "tot_cur_bal y resto del buró nulos (préstamos 2007-2012)"
+  },
+  {
+    "paso": "dti válido (0-100)",
+    "filas": 2190387,
+    "descartadas": 5,
+    "motivo": "dti nulo, negativo o > 100"
+  },
+  {
+    "paso": "annual_inc > 0",
+    "filas": 2190387,
+    "descartadas": 0,
+    "motivo": "ingresos anuales <= 0"
+  },
+  {
+    "paso": "earliest_cr_line válida",
+    "filas": 2190387,
+    "descartadas": 0,
+    "motivo": "fecha nula o posterior a issue_d"
+  },
+  {
+    "paso": "revol_util imputable",
+    "filas": 2190077,
+    "descartadas": 310,
+    "motivo": "revol_util nulo con revol_bal > 0"
+  },
+  {
+    "paso": "revol_util <= 150",
+    "filas": 2190049,
+    "descartadas": 28,
+    "motivo": "uso revolving > 150 % (valores hasta 892)"
+  },
+  {
+    "paso": "sin nulos residuales raros",
+    "filas": 2189821,
+    "descartadas": 228,
+    "motivo": "nulos en inq_last_6mths, avg_cur_bal, mo_sin_old_rev_tl_op, mo_sin_rcnt_rev_tl_op, num_rev_accts, pct_tl_nvr_dlq"
+  },
+  {
+    "paso": "emitidos hasta 2016-11",
+    "filas": 1215056,
+    "descartadas": 974765,
+    "motivo": "resultado a 24 meses aún no observable (corte 2019-03 menos 28 meses)"
+  },
+  {
+    "paso": "tabla final",
+    "filas": 1215056,
+    "descartadas": 0,
+    "motivo": "imputación y derivadas: sin descartes"
+  }
+]

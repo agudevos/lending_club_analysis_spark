@@ -1,0 +1,18 @@
+{
+  "B": {
+    "train": 972161,
+    "test": 242895,
+    "tasa_train": 0.127476,
+    "tasa_test": 0.128698
+  },
+  "C": {
+    "train": 816887,
+    "test": 398169,
+    "tasa_train": 0.12272,
+    "tasa_test": 0.137979,
+    "ajuste_train": 395836,
+    "ajuste_val": 421051,
+    "tasa_ajuste_train": 0.112188,
+    "tasa_ajuste_val": 0.132621
+  }
+}

@@ -1,0 +1,11 @@
+fase,segundos
+preparacion_aleatoria,98.2
+tuning_LogisticRegression,81.0
+tuning_DecisionTree,106.3
+tuning_RandomForest,912.4
+tuning_GBT,556.2
+tuning_C_LogisticRegression,51.6
+tuning_C_DecisionTree,51.7
+tuning_C_RandomForest,731.7
+tuning_C_GBT,434.8
+total,4696.4

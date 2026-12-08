@@ -1,0 +1,10 @@
+columna,valor,filas_imputadas,pct,motivo
+emp_length_years,0,68276,5.62,n/a o nulo: sin antigüedad declarada; se marca en emp_length_desconocida
+revol_util,0.0,467,0.04,nulo con revol_bal = 0: sin uso revolving
+mths_since_recent_inq,25.0,125399,10.32,"nulo con inq_last_6mths = 0 (99,99 %): sin consultas en 24 meses; 25 = tope observado"
+mo_sin_old_il_acct,0.0,36262,2.98,"nulo con num_il_tl = 0 (99,9 %): sin cuentas a plazos"
+bc_util,0.0,12349,1.02,nulo con total_bc_limit = 0: sin límite de tarjeta
+bc_open_to_buy,0.0,11760,0.97,nulo con total_bc_limit = 0: sin crédito disponible en tarjeta
+percent_bc_gt_75,0.0,12180,1.0,nulo: sin tarjetas con saldo
+num_tl_120dpd_2m,0.0,46854,3.86,"moda (99,9 % de los no nulos son 0)"
+mths_since_recent_bc,mediana del train,11019,0.91,"Imputer en el Pipeline de modelos (sección 7), ajustado con el train de cada experimento; en el Parquet queda nula"

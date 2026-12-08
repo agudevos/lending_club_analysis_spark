@@ -1,0 +1,152 @@
+columna,decision,motivo
+id,id,identificador del préstamo; solo trazabilidad y detección de filas basura
+member_id,eliminar,100 % nulo
+loan_amnt,num,"importe solicitado, conocido en la solicitud"
+funded_amnt,eliminar,"redundante con loan_amnt (difiere en 0,15 % de filas)"
+funded_amnt_inv,eliminar,"parte financiada por inversores: lado inversor, redundante"
+term,num,texto ' 36 months' -> term_months (36/60)
+int_rate,num,"tipo asignado por LC al conceder, antes del resultado (válido, documentado)"
+installment,num,"cuota mensual, fijada al conceder"
+grade,cat,"nota de riesgo asignada por LC al conceder (válida, documentada)"
+sub_grade,cat,"subnota asignada por LC al conceder (válida, documentada)"
+emp_title,eliminar,texto libre (>500.000 valores distintos)
+emp_length,num,texto '10+ years' -> emp_length_years + emp_length_desconocida
+home_ownership,cat,situación de vivienda declarada
+annual_inc,num,ingresos declarados (en Joint App se usa annual_inc_joint)
+verification_status,cat,verificación de ingresos en la solicitud
+issue_d,fecha,"fecha de emisión: partición temporal, no es feature"
+loan_status,etiqueta,resultado del préstamo: origen de la etiqueta
+pymnt_plan,fuga,plan de pagos posterior; además constante 'n' en terminados
+url,eliminar,URL con el id
+desc,eliminar,"texto libre, 90 % nulo en terminados"
+purpose,cat,finalidad del préstamo
+title,eliminar,"texto libre (>60.000 distintos), duplica purpose"
+zip_code,eliminar,"código postal truncado '123xx'; alta cardinalidad, addr_state lo resume"
+addr_state,cat,estado de residencia
+dti,num,ratio deuda/ingresos (en Joint App se usa dti_joint)
+delinq_2yrs,num,morosidades 30+ días en 2 años previos (buró)
+earliest_cr_line,auxiliar,'Mon-YYYY' -> credit_hist_months (meses de historial)
+fico_range_low,auxiliar,-> fico_score = media del rango
+fico_range_high,auxiliar,-> fico_score; high = low + 4 siempre (redundante)
+inq_last_6mths,num,consultas de crédito en 6 meses (buró)
+mths_since_last_delinq,eliminar,>50 % nulos (nulo = nunca); lo cubren delinq_2yrs y pct_tl_nvr_dlq
+mths_since_last_record,eliminar,83 % nulos; lo cubre pub_rec
+open_acc,num,líneas de crédito abiertas (buró)
+pub_rec,num,registros públicos negativos (buró)
+revol_bal,num,saldo revolving (buró)
+revol_util,num,% uso revolving; se limpia '%' si aparece
+total_acc,num,líneas de crédito totales (buró)
+initial_list_status,cat,"mercado inicial w/f, decidido al conceder"
+out_prncp,fuga,principal pendiente: posterior a la concesión
+out_prncp_inv,fuga,principal pendiente inversores: posterior
+total_pymnt,fuga,total pagado: posterior
+total_pymnt_inv,fuga,total pagado a inversores: posterior
+total_rec_prncp,fuga,principal recibido: posterior; solo auxiliar para fechar el impago en la etiqueta
+total_rec_int,fuga,intereses recibidos: posterior; solo auxiliar para fechar el impago en la etiqueta
+total_rec_late_fee,fuga,recargos por retraso: posterior
+recoveries,fuga,recobros tras el impago: solo existen si hay impago
+collection_recovery_fee,fuga,comisión de recobro: solo si hay impago
+last_pymnt_d,fuga,fecha del último pago: posterior; solo auxiliar para fechar el impago y la fecha de corte
+last_pymnt_amnt,fuga,importe del último pago: posterior
+next_pymnt_d,fuga,"próximo pago: posterior (99,8 % nulo en terminados)"
+last_credit_pull_d,fuga,última consulta de crédito de LC: posterior
+last_fico_range_high,fuga,FICO más reciente: posterior y muy ligado al impago
+last_fico_range_low,fuga,FICO más reciente: posterior y muy ligado al impago
+collections_12_mths_ex_med,num,cobros 12 meses excl. médicos (buró)
+mths_since_last_major_derog,eliminar,74 % nulos
+policy_code,eliminar,constante (1.0)
+application_type,cat,Individual / Joint App
+annual_inc_joint,auxiliar,sustituye annual_inc en Joint App y se descarta (98 % nulo)
+dti_joint,auxiliar,sustituye dti en Joint App y se descarta (98 % nulo)
+verification_status_joint,eliminar,98 % nulo (solo Joint App)
+acc_now_delinq,num,cuentas morosas ahora (buró)
+tot_coll_amt,num,importe total en cobro (buró)
+tot_cur_bal,num,saldo total actual (buró); su nulo marca préstamos 2007-2012 sin bloque de buró
+open_acc_6m,eliminar,60 % nulo: solo existe desde finales de 2015
+open_act_il,eliminar,60 % nulo: solo desde finales de 2015
+open_il_12m,eliminar,60 % nulo: solo desde finales de 2015
+open_il_24m,eliminar,60 % nulo: solo desde finales de 2015
+mths_since_rcnt_il,eliminar,61 % nulo: solo desde finales de 2015
+total_bal_il,eliminar,60 % nulo: solo desde finales de 2015
+il_util,eliminar,66 % nulo: solo desde finales de 2015
+open_rv_12m,eliminar,60 % nulo: solo desde finales de 2015
+open_rv_24m,eliminar,60 % nulo: solo desde finales de 2015
+max_bal_bc,eliminar,60 % nulo: solo desde finales de 2015
+all_util,eliminar,60 % nulo: solo desde finales de 2015
+total_rev_hi_lim,num,límite revolving total (buró)
+inq_fi,eliminar,60 % nulo: solo desde finales de 2015
+total_cu_tl,eliminar,60 % nulo: solo desde finales de 2015
+inq_last_12m,eliminar,60 % nulo: solo desde finales de 2015
+acc_open_past_24mths,num,cuentas abiertas en 24 meses (buró)
+avg_cur_bal,num,saldo medio por cuenta (buró)
+bc_open_to_buy,num,crédito disponible en tarjetas (buró); nulo = sin tarjeta -> 0
+bc_util,num,% uso de tarjetas (buró); nulo = sin límite de tarjeta -> 0
+chargeoff_within_12_mths,num,fallidos en 12 meses (buró)
+delinq_amnt,num,importe moroso (buró)
+mo_sin_old_il_acct,num,meses desde la cuenta a plazos más antigua; nulo = sin cuentas a plazos -> 0
+mo_sin_old_rev_tl_op,num,meses desde la cuenta revolving más antigua (buró)
+mo_sin_rcnt_rev_tl_op,num,meses desde la cuenta revolving más reciente (buró)
+mo_sin_rcnt_tl,num,meses desde la cuenta más reciente (buró)
+mort_acc,num,hipotecas (buró)
+mths_since_recent_bc,num,meses desde la tarjeta más reciente; nulo -> mediana del train (Imputer en el Pipeline)
+mths_since_recent_bc_dlq,eliminar,76 % nulos
+mths_since_recent_inq,num,meses desde la última consulta; nulo = ninguna en 24 meses -> 25
+mths_since_recent_revol_delinq,eliminar,67 % nulos
+num_accts_ever_120_pd,num,cuentas alguna vez 120+ días de retraso (buró)
+num_actv_bc_tl,num,tarjetas activas (buró)
+num_actv_rev_tl,num,revolving activas (buró)
+num_bc_sats,num,tarjetas al corriente (buró)
+num_bc_tl,num,tarjetas totales (buró)
+num_il_tl,num,cuentas a plazos (buró)
+num_op_rev_tl,num,revolving abiertas (buró)
+num_rev_accts,num,cuentas revolving (buró)
+num_rev_tl_bal_gt_0,num,revolving con saldo (buró)
+num_sats,num,cuentas al corriente (buró)
+num_tl_120dpd_2m,num,"cuentas 120+ días en 2 meses (buró); nulo -> 0 (moda, 99,9 %)"
+num_tl_30dpd,num,cuentas 30 días de retraso (buró)
+num_tl_90g_dpd_24m,num,cuentas 90+ días en 24 meses (buró)
+num_tl_op_past_12m,num,cuentas abiertas en 12 meses (buró)
+pct_tl_nvr_dlq,num,% cuentas nunca morosas (buró)
+percent_bc_gt_75,num,% tarjetas por encima del 75 % de uso; nulo = sin tarjeta -> 0
+pub_rec_bankruptcies,num,quiebras (buró)
+tax_liens,num,embargos fiscales (buró)
+tot_hi_cred_lim,num,límite total de crédito (buró)
+total_bal_ex_mort,num,saldo total sin hipoteca (buró)
+total_bc_limit,num,límite total de tarjetas (buró)
+total_il_high_credit_limit,num,límite total a plazos (buró)
+revol_bal_joint,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_fico_range_low,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_fico_range_high,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_earliest_cr_line,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_inq_last_6mths,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_mort_acc,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_open_acc,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_revol_util,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_open_act_il,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_num_rev_accts,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_chargeoff_within_12_mths,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_collections_12_mths_ex_med,eliminar,"co-solicitante: 98,6 % nulo"
+sec_app_mths_since_last_major_derog,eliminar,"co-solicitante: 99,5 % nulo"
+hardship_flag,fuga,dificultades de pago: posterior a la concesión
+hardship_type,fuga,programa de dificultades: posterior
+hardship_reason,fuga,programa de dificultades: posterior
+hardship_status,fuga,programa de dificultades: posterior
+deferral_term,fuga,programa de dificultades: posterior
+hardship_amount,fuga,programa de dificultades: posterior
+hardship_start_date,fuga,programa de dificultades: posterior
+hardship_end_date,fuga,programa de dificultades: posterior
+payment_plan_start_date,fuga,programa de dificultades: posterior
+hardship_length,fuga,programa de dificultades: posterior
+hardship_dpd,fuga,programa de dificultades: posterior
+hardship_loan_status,fuga,programa de dificultades: posterior
+orig_projected_additional_accrued_interest,fuga,programa de dificultades: posterior
+hardship_payoff_balance_amount,fuga,programa de dificultades: posterior
+hardship_last_payment_amount,fuga,programa de dificultades: posterior
+disbursement_method,eliminar,DirectPay solo existe desde 2016: valor nunca visto en train (<=2015)
+debt_settlement_flag,fuga,acuerdo de deuda tras el impago
+debt_settlement_flag_date,fuga,acuerdo de deuda tras el impago
+settlement_status,fuga,acuerdo de deuda tras el impago
+settlement_date,fuga,acuerdo de deuda tras el impago
+settlement_amount,fuga,acuerdo de deuda tras el impago
+settlement_percentage,fuga,acuerdo de deuda tras el impago
+settlement_term,fuga,acuerdo de deuda tras el impago

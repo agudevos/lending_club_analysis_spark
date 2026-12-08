@@ -1,0 +1,17 @@
+{
+  "LogisticRegression": {
+    "regParam": 0.0001
+  },
+  "DecisionTree": {
+    "maxDepth": 20,
+    "minInstancesPerNode": 1000
+  },
+  "RandomForest": {
+    "numTrees": 100,
+    "maxDepth": 12
+  },
+  "GBT": {
+    "maxIter": 200,
+    "maxDepth": 2
+  }
+}

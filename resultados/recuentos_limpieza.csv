@@ -1,0 +1,13 @@
+paso,filas,descartadas,motivo
+filas leídas,2260701,0,CSV original sin cabecera
+sin filas basura,2260668,33,id no numérico ('Total amount funded...')
+tipos convertidos y etiqueta,2260668,0,sin descartes (conversión y etiqueta a 24 meses)
+con bloque de buró,2190392,70276,tot_cur_bal y resto del buró nulos (préstamos 2007-2012)
+dti válido (0-100),2190387,5,"dti nulo, negativo o > 100"
+annual_inc > 0,2190387,0,ingresos anuales <= 0
+earliest_cr_line válida,2190387,0,fecha nula o posterior a issue_d
+revol_util imputable,2190077,310,revol_util nulo con revol_bal > 0
+revol_util <= 150,2190049,28,uso revolving > 150 % (valores hasta 892)
+sin nulos residuales raros,2189821,228,"nulos en inq_last_6mths, avg_cur_bal, mo_sin_old_rev_tl_op, mo_sin_rcnt_rev_tl_op, num_rev_accts, pct_tl_nvr_dlq"
+emitidos hasta 2016-11,1215056,974765,resultado a 24 meses aún no observable (corte 2019-03 menos 28 meses)
+tabla final,1215056,0,imputación y derivadas: sin descartes

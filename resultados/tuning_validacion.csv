@@ -1,0 +1,33 @@
+experimento,modelo,parametros,auc_validacion
+B,LogisticRegression,"{""regParam"": 0.0001}",0.7056
+B,LogisticRegression,"{""regParam"": 0.001}",0.7054
+B,DecisionTree,"{""maxDepth"": 20, ""minInstancesPerNode"": 1000}",0.688
+B,DecisionTree,"{""maxDepth"": 12, ""minInstancesPerNode"": 1000}",0.6877
+B,DecisionTree,"{""maxDepth"": 12, ""minInstancesPerNode"": 500}",0.687
+B,DecisionTree,"{""maxDepth"": 20, ""minInstancesPerNode"": 500}",0.6868
+B,RandomForest,"{""numTrees"": 100, ""maxDepth"": 12}",0.7008
+B,RandomForest,"{""numTrees"": 150, ""maxDepth"": 12}",0.7003
+B,RandomForest,"{""numTrees"": 150, ""maxDepth"": 14}",0.697
+B,RandomForest,"{""numTrees"": 100, ""maxDepth"": 14}",0.6966
+B,GBT,"{""maxIter"": 200, ""maxDepth"": 2}",0.7126
+B,GBT,"{""maxIter"": 100, ""maxDepth"": 2}",0.7117
+B,GBT,"{""maxIter"": 100, ""maxDepth"": 3}",0.7099
+B,GBT,"{""maxIter"": 200, ""maxDepth"": 3}",0.7091
+B,GBT,"{""maxIter"": 100, ""maxDepth"": 4}",0.706
+B,GBT,"{""maxIter"": 200, ""maxDepth"": 4}",0.7026
+C,LogisticRegression,"{""regParam"": 0.001}",0.7103
+C,LogisticRegression,"{""regParam"": 0.0001}",0.7102
+C,DecisionTree,"{""maxDepth"": 12, ""minInstancesPerNode"": 500}",0.6913
+C,DecisionTree,"{""maxDepth"": 20, ""minInstancesPerNode"": 500}",0.6911
+C,DecisionTree,"{""maxDepth"": 12, ""minInstancesPerNode"": 1000}",0.6883
+C,DecisionTree,"{""maxDepth"": 20, ""minInstancesPerNode"": 1000}",0.6883
+C,RandomForest,"{""numTrees"": 150, ""maxDepth"": 12}",0.6989
+C,RandomForest,"{""numTrees"": 100, ""maxDepth"": 12}",0.6971
+C,RandomForest,"{""numTrees"": 150, ""maxDepth"": 14}",0.6959
+C,RandomForest,"{""numTrees"": 100, ""maxDepth"": 14}",0.6941
+C,GBT,"{""maxIter"": 100, ""maxDepth"": 2}",0.7092
+C,GBT,"{""maxIter"": 200, ""maxDepth"": 2}",0.708
+C,GBT,"{""maxIter"": 100, ""maxDepth"": 3}",0.7029
+C,GBT,"{""maxIter"": 200, ""maxDepth"": 3}",0.6976
+C,GBT,"{""maxIter"": 100, ""maxDepth"": 4}",0.6945
+C,GBT,"{""maxIter"": 200, ""maxDepth"": 4}",0.6851

@@ -1,0 +1,33 @@
+# Datos (se descargan de Kaggle, ver README)
+data/
+
+# Entorno y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Salidas auxiliares
+resultados_muestra/
+informe_figuras/
+
+# Restos de Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Copias de ejecuciones del notebook
+*_ejecucion*.ipynb
+
+# Copias de seguridad y versiones antiguas
+*_v1.*
+*_v2.*
+*_v3.*
+*_ejecutado_*.ipynb
+informe_borrador_*.pdf
+informe_lending_club_spark-*.pdf
+
+# Informe generado (se entrega aparte) y material del vídeo
+informe_lending_club_spark.pdf
+ppt-style.txt
+videos/

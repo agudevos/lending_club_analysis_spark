@@ -1,0 +1,11 @@
+variable_eliminada,auc_simetrico,estado
+last_fico_range_high,0.9391,SOSPECHOSA
+total_rec_prncp,0.8754,SOSPECHOSA
+recoveries,0.8391,SOSPECHOSA
+collection_recovery_fee,0.8282,SOSPECHOSA
+last_pymnt_amnt,0.8203,SOSPECHOSA
+total_pymnt,0.759,SOSPECHOSA
+debt_settlement_flag,0.5619,ok
+total_rec_late_fee,0.5553,ok
+out_prncp,0.5001,ok
+hardship_flag,0.5,ok

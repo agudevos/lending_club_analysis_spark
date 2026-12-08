@@ -1,0 +1,13 @@
+{
+  "corte": "2019-03-01",
+  "horizonte_meses": 24,
+  "margen_meses": 4,
+  "fecha_max_emision": "2016-11-01",
+  "filas": 1215056,
+  "tasa_impago": 0.12772,
+  "positivos_regla_min": 155187,
+  "positivos_regla_ultimo_pago": 150565,
+  "impagos_tardios": 55836,
+  "pct_impagos_antes_h_2012_2013": 67.49,
+  "current_incluidos": 173318
+}

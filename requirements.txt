@@ -1,0 +1,16 @@
+# Dependencias del trabajo final (Python 3.11 o 3.12).
+# Instalación: python -m venv .venv ; .venv\Scripts\activate ; pip install -r requirements.txt
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.9
+reportlab>=4.2
+ipykernel>=6.29
+
+# py4j debe coincidir con el zip py4j-*-src.zip de la carpeta python\lib de la instalación
+# local de Spark (p. ej. C:\spark-4.2.1-bin-hadoop3\python\lib). Por defecto: 0.10.9.9
+# (versión con la que se ejecutó el trabajo).
+py4j==0.10.9.9
+
+# pyspark está comentado porque se usa la instalación local de Spark 4.2.1
+# (SPARK_HOME y PYTHONPATH apuntando a su carpeta python). Alternativa sin instalación local:
+# pyspark==4.2.1
